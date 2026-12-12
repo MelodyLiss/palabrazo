@@ -1,0 +1,31 @@
+.item-mazo {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2);
+  border: 3px solid var(--color-tinta);
+  border-radius: 12px;
+  list-style: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.item-mazo--amarillo { background: var(--color-amarillo); }
+.item-mazo--fucsia { background: var(--color-fucsia); }
+.item-mazo--celeste { background: var(--color-celeste); }
+.item-mazo--naranja { background: var(--color-naranja); }
+.item-mazo--verde { background: var(--color-verde); }
+
+.item-mazo--seleccionado {
+  transform: translate(-3px, -3px) rotate(-1deg);
+  box-shadow: var(--sombra);
+}
+
+.item-mazo__nombre {
+  flex: 1;
+  border: none;
+  background: none;
+  text-align: left;
+  font-weight: 900;
+  font-size: 1.05rem;
+  cursor: pointer;
+}

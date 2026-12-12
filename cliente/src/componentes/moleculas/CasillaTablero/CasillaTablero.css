@@ -1,0 +1,91 @@
+.casilla-tablero {
+  position: relative;
+  aspect-ratio: 1;
+  border: var(--borde);
+  border-radius: 12px;
+  background: var(--color-crema);
+  box-shadow: var(--sombra-chica);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.casilla-tablero:focus-within {
+  transform: translate(-3px, -3px) rotate(-1deg);
+  box-shadow: 7px 7px 0 var(--color-fucsia);
+  background: var(--color-blanco);
+}
+
+.casilla-tablero--con-texto {
+  background: var(--color-blanco);
+}
+
+.casilla-tablero--apagada {
+  background: repeating-linear-gradient(45deg, #f3e8c9, #f3e8c9 8px, #ecdcb2 8px, #ecdcb2 16px);
+}
+
+.casilla-tablero__estrella {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  font-size: 1.2rem;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.casilla-tablero__campo {
+  width: 100%;
+  height: 100%;
+  padding: 26px 8px 8px;
+  border: none;
+  background: transparent;
+  resize: none;
+  outline: none;
+  text-align: center;
+  font-family: var(--fuente-texto);
+  font-weight: 900;
+  font-size: clamp(0.85rem, 2.6vw, 1.2rem);
+  color: var(--color-azul);
+}
+
+.casilla-tablero--bloqueada {
+  display: grid;
+  place-items: center;
+  padding: 26px 8px 8px;
+  background: var(--color-blanco);
+}
+
+.casilla-tablero__texto {
+  font-weight: 900;
+  font-size: clamp(0.85rem, 2.6vw, 1.2rem);
+  color: var(--color-azul);
+  text-align: center;
+  word-break: break-word;
+}
+
+.casilla-tablero__ronda {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--color-tinta);
+  border-radius: 50%;
+  font-family: var(--fuente-titulo);
+  font-size: 1rem;
+}
+
+.casilla-tablero--en-raya {
+  background: var(--color-lima);
+}
+
+.casilla-tablero--texto-largo .casilla-tablero__texto,
+.casilla-tablero--texto-largo .casilla-tablero__campo {
+  font-size: clamp(0.7rem, 2vw, 0.95rem);
+  line-height: 1.1;
+}
+
+.tablero-tres-en-mente--chico .casilla-tablero--texto-largo .casilla-tablero__texto {
+  font-size: 0.62rem;
+}

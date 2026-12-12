@@ -1,0 +1,19 @@
+.fila-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2);
+  border: 3px solid var(--color-tinta);
+  border-radius: 10px;
+  background: var(--color-crema);
+  list-style: none;
+}
+
+.fila-tarjeta--inactiva {
+  opacity: 0.5;
+}
+
+.fila-tarjeta__texto {
+  flex: 1;
+  font-weight: 700;
+}

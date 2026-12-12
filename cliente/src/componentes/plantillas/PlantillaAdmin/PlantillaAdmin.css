@@ -1,0 +1,31 @@
+.plantilla-admin {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) 1fr;
+  grid-template-areas:
+    'encabezado encabezado'
+    'lateral principal'
+    'inferior inferior';
+  gap: var(--espacio-4);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--espacio-4) var(--espacio-3) var(--espacio-5);
+}
+
+.plantilla-admin__encabezado {
+  grid-area: encabezado;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+}
+
+.plantilla-admin__lateral { grid-area: lateral; }
+.plantilla-admin__principal { grid-area: principal; }
+.plantilla-admin__inferior { grid-area: inferior; }
+
+@media (max-width: 760px) {
+  .plantilla-admin {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'encabezado' 'lateral' 'principal' 'inferior';
+  }
+}

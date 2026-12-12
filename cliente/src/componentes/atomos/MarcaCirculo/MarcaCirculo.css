@@ -1,0 +1,15 @@
+.marca-circulo {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.marca-circulo path {
+  stroke: var(--color-azul);
+  stroke-width: 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}

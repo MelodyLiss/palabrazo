@@ -1,0 +1,58 @@
+.fila-marcador {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-1) var(--espacio-2);
+  border: 3px solid var(--color-tinta);
+  border-radius: 12px;
+  background: var(--color-crema);
+  list-style: none;
+}
+
+.fila-marcador--primero {
+  background: var(--color-amarillo);
+  transform: rotate(-1.5deg);
+  box-shadow: var(--sombra-chica);
+}
+
+.fila-marcador .avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 1.2rem;
+}
+
+.fila-marcador__posicion {
+  min-width: 28px;
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.fila-marcador__apodo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.fila-marcador__apodo small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.fila-marcador__ganado {
+  padding: 0 6px;
+  border: 2px solid var(--color-tinta);
+  border-radius: 6px;
+  background: var(--color-verde);
+  font-weight: 900;
+}
+
+.fila-marcador__total {
+  min-width: 40px;
+  font-family: var(--fuente-titulo);
+  font-size: 1.8rem;
+  text-align: right;
+}

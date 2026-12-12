@@ -1,0 +1,10 @@
+.selector-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-2);
+}
+
+.selector-opciones .boton:disabled {
+  opacity: 1;
+  cursor: default;
+}

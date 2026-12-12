@@ -1,0 +1,31 @@
+.tarjeta-jugador {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 3px solid var(--color-tinta);
+  border-radius: 12px;
+  background: var(--color-crema);
+  list-style: none;
+}
+
+.tarjeta-jugador--desconectado {
+  opacity: 0.55;
+  filter: grayscale(0.7);
+}
+
+.tarjeta-jugador__apodo {
+  flex: 1;
+  font-weight: 900;
+  font-size: 1.15rem;
+  word-break: break-word;
+}
+
+.tarjeta-jugador__apodo small {
+  font-weight: 500;
+}
+
+.tarjeta-jugador__corona {
+  font-size: 1.6rem;
+  transform: rotate(12deg);
+}

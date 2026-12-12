@@ -1,0 +1,37 @@
+/* Tokens de diseño de Palabrazo: estilo neobrutalista / cómic */
+:root {
+  /* Colores vivos (inspirados en el tablero de referencia) */
+  --color-amarillo: #ffc93c;
+  --color-fucsia: #e8237a;
+  --color-celeste: #2eb5ef;
+  --color-naranja: #ff8a1f;
+  --color-verde: #1fbf8f;
+  --color-morado: #8b5cf6;
+  --color-rojo: #ef4444;
+  --color-azul: #3b6cf6;
+  --color-lima: #a3e635;
+  --color-rosa: #f9a8d4;
+  --color-crema: #fff6e0;
+  --color-fondo: #ffe7a3;
+  --color-tinta: #141414;
+  --color-blanco: #ffffff;
+
+  /* Tipografías */
+  --fuente-titulo: 'Bangers', 'Impact', sans-serif;
+  --fuente-texto: 'Archivo', system-ui, sans-serif;
+
+  /* Bordes y sombras duras */
+  --borde-grosor: 4px;
+  --borde: var(--borde-grosor) solid var(--color-tinta);
+  --radio: 14px;
+  --sombra-chica: 4px 4px 0 var(--color-tinta);
+  --sombra: 8px 8px 0 var(--color-tinta);
+  --sombra-grande: 12px 12px 0 var(--color-tinta);
+
+  /* Espaciados */
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 16px;
+  --espacio-4: 24px;
+  --espacio-5: 40px;
+}

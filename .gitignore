@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+*.sqlite
+
+# Variables de entorno (claves): nunca al repositorio. Las plantillas .env.ejemplo sí.
+.env
+.env.*
+!.env.ejemplo
+
+# Configuración personal de Claude Code
+.claude/settings.local.json

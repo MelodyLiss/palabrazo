@@ -1,0 +1,18 @@
+.titulo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  letter-spacing: 2px;
+  line-height: 1;
+  -webkit-text-stroke: 3px var(--color-tinta);
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--color-tinta);
+}
+
+.titulo--1 { font-size: clamp(3.5rem, 12vw, 7rem); }
+.titulo--2 { font-size: clamp(2rem, 6vw, 3rem); }
+.titulo--3 { font-size: 1.8rem; -webkit-text-stroke-width: 2px; text-shadow: 3px 3px 0 var(--color-tinta); }
+
+.titulo--amarillo { color: var(--color-amarillo); }
+.titulo--fucsia { color: var(--color-fucsia); }
+.titulo--celeste { color: var(--color-celeste); }
+.titulo--blanco { color: var(--color-blanco); }

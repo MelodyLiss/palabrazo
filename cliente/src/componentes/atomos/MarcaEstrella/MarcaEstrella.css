@@ -1,0 +1,12 @@
+.marca-estrella {
+  position: absolute;
+  top: -2px;
+  right: 2px;
+  z-index: 2;
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--color-amarillo);
+  -webkit-text-stroke: 2px var(--color-tinta);
+  filter: drop-shadow(2px 2px 0 var(--color-tinta));
+  pointer-events: none;
+}

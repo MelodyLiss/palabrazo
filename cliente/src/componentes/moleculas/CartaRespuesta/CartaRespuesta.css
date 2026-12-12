@@ -1,0 +1,57 @@
+.carta-respuesta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 1 160px;
+  min-width: 130px;
+  min-height: 110px;
+  padding: var(--espacio-3);
+  border: var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  font: inherit;
+  color: var(--color-tinta);
+  cursor: default;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.carta-respuesta:disabled {
+  opacity: 1;
+}
+
+.carta-respuesta--crema { background: var(--color-crema); }
+.carta-respuesta--blanco { background: var(--color-blanco); }
+
+.carta-respuesta--elegible {
+  cursor: pointer;
+}
+
+.carta-respuesta--elegible:hover {
+  transform: translate(-3px, -3px) rotate(-2deg);
+  box-shadow: 11px 11px 0 var(--color-tinta);
+}
+
+.carta-respuesta--elegida {
+  background: var(--color-amarillo);
+  transform: translate(-3px, -3px) rotate(2deg);
+  box-shadow: 11px 11px 0 var(--color-fucsia);
+}
+
+.carta-respuesta__texto {
+  font-weight: 900;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--color-azul);
+  word-break: break-word;
+}
+
+@media (max-width: 520px) {
+  .carta-respuesta {
+    flex-basis: 140px;
+    min-width: 0;
+    min-height: 90px;
+  }
+
+  .carta-respuesta__texto {
+    font-size: 1.05rem;
+  }
+}

@@ -1,0 +1,16 @@
+.campo-texto {
+  width: 100%;
+  padding: var(--espacio-3);
+  border: var(--borde);
+  border-radius: var(--radio);
+  background: var(--color-crema);
+  font-weight: 700;
+  font-size: 1.2rem;
+  box-shadow: var(--sombra-chica);
+  outline: none;
+}
+
+.campo-texto:focus {
+  background: var(--color-blanco);
+  box-shadow: 6px 6px 0 var(--color-fucsia);
+}

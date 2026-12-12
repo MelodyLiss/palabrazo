@@ -1,0 +1,13 @@
+.pantalla-fin-partida {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-4);
+  width: min(460px, 100%);
+  text-align: center;
+}
+
+.pantalla-fin-partida .marcador {
+  width: 100%;
+  text-align: left;
+}

@@ -1,0 +1,47 @@
+.tablero-tres-en-mente {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-3);
+  width: min(520px, 100%);
+  padding: var(--espacio-3);
+  border: var(--borde);
+  border-radius: var(--radio);
+  background: var(--color-celeste);
+  box-shadow: var(--sombra-grande);
+  /* detalles geométricos como el tablero de referencia */
+  background-image:
+    radial-gradient(circle at 12% 88%, var(--color-naranja) 0 18%, transparent 18.5%),
+    radial-gradient(circle at 92% 8%, var(--color-amarillo) 0 10%, transparent 10.5%);
+}
+
+.tablero-tres-en-mente--chico {
+  width: min(280px, 100%);
+  gap: var(--espacio-1);
+  padding: var(--espacio-2);
+  box-shadow: var(--sombra);
+}
+
+.tablero-tres-en-mente--chico .casilla-tablero {
+  padding: 14px 3px 3px;
+  border-width: 3px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.tablero-tres-en-mente--chico .casilla-tablero__texto {
+  font-size: 0.75rem;
+}
+
+.tablero-tres-en-mente--chico .casilla-tablero__ronda {
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+  font-size: 0.65rem;
+}
+
+.tablero-tres-en-mente--chico .marca-estrella {
+  font-size: 1.1rem;
+  -webkit-text-stroke-width: 1px;
+}

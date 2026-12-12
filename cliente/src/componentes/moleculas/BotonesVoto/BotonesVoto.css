@@ -1,0 +1,6 @@
+.botones-voto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-3);
+}

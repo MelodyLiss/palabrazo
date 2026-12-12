@@ -1,0 +1,17 @@
+.etiqueta {
+  display: inline-block;
+  padding: 2px var(--espacio-2);
+  border: 3px solid var(--color-tinta);
+  border-radius: 8px;
+  font-family: var(--fuente-titulo);
+  font-size: 1rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.etiqueta--amarillo { background: var(--color-amarillo); }
+.etiqueta--fucsia { background: var(--color-fucsia); color: var(--color-blanco); }
+.etiqueta--celeste { background: var(--color-celeste); }
+.etiqueta--naranja { background: var(--color-naranja); }
+.etiqueta--verde { background: var(--color-verde); }
+.etiqueta--blanco { background: var(--color-blanco); }

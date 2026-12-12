@@ -1,0 +1,16 @@
+.lista-jugadores__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lista-jugadores__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-2);
+  padding: 0;
+}
+
+.lista-jugadores__aviso {
+  font-weight: 700;
+}

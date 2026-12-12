@@ -1,0 +1,44 @@
+.plantilla-juego {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 280px);
+  grid-template-areas:
+    'cabecera lateral'
+    'centro lateral'
+    'acciones acciones';
+  gap: var(--espacio-4);
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--espacio-4) var(--espacio-3) var(--espacio-5);
+}
+
+.plantilla-juego__cabecera,
+.plantilla-juego__centro {
+  display: flex;
+  justify-content: center;
+}
+
+.plantilla-juego__cabecera { grid-area: cabecera; }
+.plantilla-juego__centro { grid-area: centro; }
+.plantilla-juego__lateral { grid-area: lateral; }
+
+.plantilla-juego__acciones {
+  grid-area: acciones;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-3);
+}
+
+@media (max-width: 760px) {
+  .plantilla-juego {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'cabecera' 'centro' 'acciones' 'lateral';
+  }
+}
+
+@media (max-width: 760px) {
+  .plantilla-juego--lateral-primero {
+    grid-template-areas: 'cabecera' 'lateral' 'acciones' 'centro';
+  }
+}

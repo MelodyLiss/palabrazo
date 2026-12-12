@@ -1,0 +1,53 @@
+.ficha-jugador-ronda {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-1) var(--espacio-2);
+  border: 3px solid var(--color-tinta);
+  border-radius: 12px;
+  background: var(--color-crema);
+  list-style: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.ficha-jugador-ronda .avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 1.3rem;
+}
+
+.ficha-jugador-ronda--terminado {
+  background: var(--color-verde);
+  transform: rotate(-1.5deg);
+}
+
+.ficha-jugador-ronda--desconectado {
+  opacity: 0.5;
+}
+
+.ficha-jugador-ronda__apodo {
+  flex: 1;
+  font-weight: 900;
+}
+
+.ficha-jugador-ronda__puntos {
+  display: flex;
+  gap: 4px;
+}
+
+.ficha-jugador-ronda__puntos i {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-tinta);
+  border-radius: 50%;
+  background: var(--color-blanco);
+}
+
+.ficha-jugador-ronda__puntos i.lleno {
+  background: var(--color-fucsia);
+}
+
+.ficha-jugador-ronda__marca {
+  font-size: 1.3rem;
+  font-weight: 900;
+}

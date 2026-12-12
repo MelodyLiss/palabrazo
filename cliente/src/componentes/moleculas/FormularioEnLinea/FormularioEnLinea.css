@@ -1,0 +1,9 @@
+.formulario-en-linea {
+  display: flex;
+  gap: var(--espacio-2);
+}
+
+.formulario-en-linea .campo-texto {
+  padding: var(--espacio-2) var(--espacio-3);
+  font-size: 1rem;
+}

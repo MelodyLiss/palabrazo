@@ -1,0 +1,11 @@
+.panel-puntajes__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--espacio-3);
+}
+
+.panel-puntajes__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-3);
+}

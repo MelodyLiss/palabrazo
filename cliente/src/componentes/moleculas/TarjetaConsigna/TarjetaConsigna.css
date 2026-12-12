@@ -1,0 +1,30 @@
+.tarjeta-consigna {
+  position: relative;
+  padding: var(--espacio-4) var(--espacio-4) var(--espacio-3);
+  border: var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transform: rotate(-2deg);
+}
+
+.tarjeta-consigna--fucsia { background: var(--color-fucsia); color: var(--color-blanco); }
+.tarjeta-consigna--amarillo { background: var(--color-amarillo); }
+.tarjeta-consigna--celeste { background: var(--color-celeste); }
+
+.tarjeta-consigna__ronda {
+  position: absolute;
+  top: -18px;
+  left: var(--espacio-3);
+  padding: 2px var(--espacio-2);
+  border: var(--borde);
+  border-radius: 8px;
+  background: var(--color-amarillo);
+  color: var(--color-tinta);
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+}
+
+.tarjeta-consigna__texto {
+  font-weight: 900;
+  font-size: 1.4rem;
+}

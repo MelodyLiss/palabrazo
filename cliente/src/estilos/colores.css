@@ -1,0 +1,12 @@
+/* Clases utilitarias de fondo por nombre de color (para jugadores y mazos) */
+.fondo-amarillo { background: var(--color-amarillo); }
+.fondo-fucsia { background: var(--color-fucsia); color: var(--color-blanco); }
+.fondo-celeste { background: var(--color-celeste); }
+.fondo-naranja { background: var(--color-naranja); }
+.fondo-verde { background: var(--color-verde); }
+.fondo-morado { background: var(--color-morado); color: var(--color-blanco); }
+.fondo-rojo { background: var(--color-rojo); color: var(--color-blanco); }
+.fondo-azul { background: var(--color-azul); color: var(--color-blanco); }
+.fondo-lima { background: var(--color-lima); }
+.fondo-rosa { background: var(--color-rosa); }
+.fondo-blanco { background: var(--color-blanco); }

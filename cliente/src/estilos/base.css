@@ -1,0 +1,22 @@
+/* Estilos globales base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--fuente-texto);
+  color: var(--color-tinta);
+  background-color: var(--color-fondo);
+  /* Trama de puntos tipo cómic */
+  background-image: radial-gradient(rgba(20, 20, 20, 0.12) 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+
+button,
+input {
+  font: inherit;
+}

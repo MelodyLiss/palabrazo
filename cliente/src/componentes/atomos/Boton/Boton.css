@@ -1,0 +1,36 @@
+.boton {
+  padding: var(--espacio-3) var(--espacio-4);
+  border: var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-chica);
+  font-family: var(--fuente-titulo);
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--color-tinta);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.boton:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--color-tinta);
+}
+
+.boton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.boton--chico {
+  padding: var(--espacio-1) var(--espacio-3);
+  font-size: 1.1rem;
+  border-width: 3px;
+  border-radius: 10px;
+}
+
+.boton--blanco { background: var(--color-blanco); }
+.boton--verde { background: var(--color-verde); }
+.boton--amarillo { background: var(--color-amarillo); }
+.boton--fucsia { background: var(--color-fucsia); color: var(--color-blanco); }
+.boton--celeste { background: var(--color-celeste); }
+.boton--naranja { background: var(--color-naranja); }

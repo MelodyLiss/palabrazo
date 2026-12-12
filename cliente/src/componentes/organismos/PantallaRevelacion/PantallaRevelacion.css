@@ -1,0 +1,6 @@
+.pantalla-revelacion__mesa {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-5);
+  width: 100%;
+}

@@ -1,0 +1,9 @@
+.mensaje-error {
+  padding: var(--espacio-2) var(--espacio-3);
+  border: 3px solid var(--color-tinta);
+  border-radius: 10px;
+  background: var(--color-fucsia);
+  color: var(--color-blanco);
+  font-weight: 700;
+  box-shadow: var(--sombra-chica);
+}

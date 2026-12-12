@@ -1,0 +1,100 @@
+.duelo-coincidencia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-4);
+  width: 100%;
+  padding: var(--espacio-4);
+  border: var(--borde);
+  border-radius: var(--radio);
+  background: repeating-conic-gradient(from 0deg, var(--color-amarillo) 0 10deg, var(--color-naranja) 10deg 20deg);
+  box-shadow: var(--sombra-grande);
+}
+
+.duelo-coincidencia__escenario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-4);
+}
+
+.duelo-coincidencia__lado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+.duelo-coincidencia__nombre {
+  padding: 2px var(--espacio-3);
+  border: 3px solid var(--color-tinta);
+  border-radius: 8px;
+  font-family: var(--fuente-titulo);
+  font-size: 1.3rem;
+}
+
+.duelo-coincidencia__vs {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border: var(--borde);
+  background: var(--color-fucsia);
+  color: var(--color-amarillo);
+  font-family: var(--fuente-titulo);
+  font-size: 2.4rem;
+  -webkit-text-stroke: 2px var(--color-tinta);
+  paint-order: stroke fill;
+  clip-path: polygon(50% 0%, 61% 18%, 82% 10%, 78% 32%, 100% 40%, 82% 55%, 95% 78%, 70% 75%, 62% 100%, 48% 82%, 30% 98%, 27% 75%, 3% 78%, 16% 56%, 0% 38%, 21% 30%, 16% 8%, 38% 17%);
+}
+
+.duelo-coincidencia > .titulo--3 {
+  padding: 2px var(--espacio-3);
+  background: var(--color-blanco);
+  border: 3px solid var(--color-tinta);
+}
+
+.duelo-coincidencia__control {
+  display: flex;
+  gap: var(--espacio-2);
+}
+
+.duelo-coincidencia__conteo {
+  padding: 2px var(--espacio-2);
+  border: 3px solid var(--color-tinta);
+  border-radius: 8px;
+  background: var(--color-blanco);
+  font-weight: 900;
+}
+
+/* Celular: las dos cartas lado a lado con el VS al medio, más compactas. */
+@media (max-width: 520px) {
+  .duelo-coincidencia {
+    gap: var(--espacio-3);
+    padding: var(--espacio-3) var(--espacio-2);
+  }
+
+  .duelo-coincidencia__escenario {
+    flex-wrap: nowrap;
+    gap: var(--espacio-1);
+  }
+
+  .duelo-coincidencia__lado .carta-respuesta {
+    width: 120px;
+    min-width: 0;
+    min-height: 90px;
+    padding: var(--espacio-2);
+  }
+
+  .duelo-coincidencia__vs {
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    font-size: 1.5rem;
+  }
+
+  .duelo-coincidencia__nombre {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,10 @@
+.caja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-3);
+  padding: var(--espacio-4);
+  border: var(--borde);
+  border-radius: var(--radio);
+  background: var(--color-blanco);
+  box-shadow: var(--sombra);
+}

@@ -1,0 +1,22 @@
+.anuncio-impacto {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  place-items: center;
+  pointer-events: none;
+}
+
+.anuncio-impacto__texto {
+  padding: var(--espacio-3) var(--espacio-5);
+  border: 6px solid var(--color-tinta);
+  background: var(--color-amarillo);
+  box-shadow: var(--sombra-grande);
+  font-family: var(--fuente-titulo);
+  font-size: clamp(3rem, 14vw, 8rem);
+  color: var(--color-fucsia);
+  -webkit-text-stroke: 3px var(--color-tinta);
+  paint-order: stroke fill;
+  text-shadow: 6px 6px 0 var(--color-tinta);
+  clip-path: polygon(3% 8%, 97% 0%, 100% 88%, 6% 100%);
+}

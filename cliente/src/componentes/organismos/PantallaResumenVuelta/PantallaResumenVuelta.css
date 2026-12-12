@@ -1,0 +1,7 @@
+.pantalla-resumen-vuelta__tableros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-5) var(--espacio-4);
+  width: 100%;
+}

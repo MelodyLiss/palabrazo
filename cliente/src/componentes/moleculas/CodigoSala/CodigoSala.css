@@ -1,0 +1,28 @@
+.codigo-sala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espacio-3);
+  padding: var(--espacio-2) var(--espacio-3);
+  border: var(--borde);
+  border-radius: var(--radio);
+  background: var(--color-amarillo);
+  box-shadow: var(--sombra);
+  transform: rotate(1.5deg);
+}
+
+.codigo-sala__rotulo {
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+}
+
+.codigo-sala__codigo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: 2.8rem;
+  letter-spacing: 6px;
+  color: var(--color-blanco);
+  -webkit-text-stroke: 2px var(--color-tinta);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 var(--color-tinta);
+}

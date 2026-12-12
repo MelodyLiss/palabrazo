@@ -1,0 +1,17 @@
+.cabecera-ronda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-4);
+  width: min(620px, 100%);
+}
+
+.cabecera-ronda__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 84px;
+}
+
+.cabecera-ronda .tarjeta-consigna__texto {
+  font-size: clamp(1.3rem, 4vw, 2rem);
+}
