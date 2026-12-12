@@ -20,3 +20,22 @@
   text-shadow: 6px 6px 0 var(--color-tinta);
   clip-path: polygon(3% 8%, 97% 0%, 100% 88%, 6% 100%);
 }
+
+.anuncio-impacto__texto {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+/* Variante ¡WOW!: fondo fucsia, letras amarillas y estrellas que estallan. */
+.anuncio-impacto--estrella .anuncio-impacto__texto {
+  background: var(--color-fucsia);
+  color: var(--color-amarillo);
+}
+
+.anuncio-impacto__chispa {
+  grid-area: 1 / 1;
+  font-size: 2.6rem;
+  color: var(--color-amarillo);
+  -webkit-text-stroke: 2px var(--color-tinta);
+  opacity: 0;
+}

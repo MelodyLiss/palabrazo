@@ -1,8 +1,17 @@
-// Votación de una coincidencia: votan todos (también los involucrados); mayoría simple.
-// Empate: decide un jugador al azar entre los no involucrados.
-import { randomInt } from 'node:crypto';
+// Votación de las respuestas parecidas, una por una. Votan todos (también los involucrados);
+// mayoría simple. Empate: decide un jugador al azar entre los no involucrados.
+import { randomInt, randomUUID } from 'node:crypto';
 import { ErrorJuego } from '../../ErrorJuego.js';
-import { exigirRevelacion } from './turnosRevelacion.js';
+import { exigirRevelacion, FASES_REVELACION } from './turnosRevelacion.js';
+import { anotarResultado } from './resultados.js';
+
+// Toma la siguiente respuesta parecida; si no quedan, la carta queda resuelta.
+export const iniciarSiguienteVotacion = (partida) => {
+  const revelacion = partida.revelacion;
+  const siguiente = revelacion.pendientes.shift();
+  revelacion.lanzamiento = siguiente ? { id: randomUUID(), ...siguiente, votos: {}, desempateId: null } : null;
+  revelacion.fase = siguiente ? FASES_REVELACION.votando : FASES_REVELACION.esperando;
+};
 
 const exigirLanzamiento = (partida) => {
   const { lanzamiento } = exigirRevelacion(partida);
@@ -16,36 +25,10 @@ const contarVotos = (votos) => {
   return { si, no: valores.length - si };
 };
 
-const celdaDe = (partida, jugadorId, casilla) => partida.tableros[jugadorId][casilla];
-
-// Círculo para ambas respuestas; estrella si además están en la misma casilla.
-const marcarCoincidencia = (partida, lanzamiento, estrella) => {
-  for (const [jugadorId, casilla] of [
-    [lanzamiento.lanzadorId, lanzamiento.casillaLanzador],
-    [lanzamiento.presentadorId, lanzamiento.casillaPresentador],
-  ]) {
-    const celda = celdaDe(partida, jugadorId, casilla);
-    celda.circulo = true;
-    celda.estrella = celda.estrella || estrella;
-  }
-};
-
 const resolver = (partida, aceptado, porDesempate = false) => {
-  const lanzamiento = partida.revelacion.lanzamiento;
-  const estrella = aceptado && lanzamiento.casillaLanzador === lanzamiento.casillaPresentador;
-  if (aceptado) marcarCoincidencia(partida, lanzamiento, estrella);
-  partida.revelacion.ultimoResultado = {
-    id: lanzamiento.id,
-    aceptado,
-    estrella,
-    porDesempate,
-    ...contarVotos(lanzamiento.votos),
-    lanzadorId: lanzamiento.lanzadorId,
-    presentadorId: lanzamiento.presentadorId,
-    textoLanzador: celdaDe(partida, lanzamiento.lanzadorId, lanzamiento.casillaLanzador).texto,
-    textoPresentador: celdaDe(partida, lanzamiento.presentadorId, lanzamiento.casillaPresentador).texto,
-  };
-  partida.revelacion.lanzamiento = null;
+  const { votos, ...respuesta } = partida.revelacion.lanzamiento;
+  anotarResultado(partida, respuesta, aceptado, { porDesempate, ...contarVotos(votos) });
+  iniciarSiguienteVotacion(partida);
 };
 
 export const votar = (partida, jugadorId, acepta) => {
@@ -64,7 +47,7 @@ export const cerrarVotacion = (partida, idsEnJuego) => {
   const lanzamiento = exigirLanzamiento(partida);
   const { si, no } = contarVotos(lanzamiento.votos);
   if (si !== no) return resolver(partida, si > no);
-  const candidatos = idsEnJuego.filter((id) => id !== lanzamiento.lanzadorId && id !== lanzamiento.presentadorId);
+  const candidatos = idsEnJuego.filter((id) => id !== lanzamiento.jugadorId && id !== lanzamiento.presentadorId);
   if (candidatos.length === 0) return resolver(partida, false);
   lanzamiento.desempateId = candidatos[randomInt(candidatos.length)];
 };

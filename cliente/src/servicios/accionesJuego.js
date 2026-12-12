@@ -9,9 +9,10 @@ export const cerrarRonda = () => emitir('juego:cerrarRonda');
 export const siguienteVuelta = () => emitir('juego:siguienteVuelta');
 
 // Revelación
-export const lanzarRespuesta = (casillaPropia, casillaPresentador) => emitir('juego:lanzar', { casillaPropia, casillaPresentador });
+export const voltearCarta = () => emitir('juego:voltearCarta');
+export const responderCarta = (casilla) => emitir('juego:responderCarta', { casilla });
+export const cerrarRespuestas = () => emitir('juego:cerrarRespuestas');
 export const votarCoincidencia = (acepta) => emitir('juego:votar', { acepta });
 export const desempatar = (acepta) => emitir('juego:desempatar', { acepta });
-export const cancelarLanzamiento = () => emitir('juego:cancelarLanzamiento');
 export const cerrarVotacion = () => emitir('juego:cerrarVotacion');
 export const siguientePresentador = () => emitir('juego:siguientePresentador');

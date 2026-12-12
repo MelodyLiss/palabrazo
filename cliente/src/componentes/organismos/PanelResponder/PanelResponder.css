@@ -1,0 +1,17 @@
+.panel-responder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-4);
+  width: 100%;
+  padding: var(--espacio-4) var(--espacio-3);
+  border: var(--borde);
+  border-radius: var(--radio);
+  background: var(--color-celeste);
+  box-shadow: var(--sombra);
+}
+
+.panel-responder--aviso {
+  background: var(--color-crema);
+  text-align: center;
+}

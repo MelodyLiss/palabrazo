@@ -1,0 +1,28 @@
+.cartel-turno {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  padding: var(--espacio-2) var(--espacio-5);
+  border: 5px solid var(--color-tinta);
+  box-shadow: var(--sombra-grande);
+  transform: rotate(-2deg);
+  clip-path: polygon(0% 6%, 100% 0%, 97% 100%, 3% 94%);
+}
+
+.cartel-turno__etiqueta {
+  font-family: var(--fuente-titulo);
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.cartel-turno__nombre {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 9vw, 4rem);
+  line-height: 1;
+  color: var(--color-blanco);
+  -webkit-text-stroke: 3px var(--color-tinta);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--color-tinta);
+}

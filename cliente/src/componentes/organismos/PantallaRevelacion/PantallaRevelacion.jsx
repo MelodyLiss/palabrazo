@@ -1,103 +1,89 @@
-// Organismo: revelación de respuestas. El jugador en turno muestra sus cartas; los demás lanzan
-// sus respuestas parecidas y todos votan.
+// Organismo: revelación. El anfitrión voltea una por una las cartas del jugador en turno; los
+// demás muestran al tiro su carta si coincide (idéntica = automática, parecida = se vota).
 import { PlantillaJuego } from '../../plantillas/PlantillaJuego/PlantillaJuego.jsx';
-import { Boton } from '../../atomos/Boton/Boton.jsx';
 import { MensajeError } from '../../atomos/MensajeError/MensajeError.jsx';
 import { AnuncioImpacto } from '../../moleculas/AnuncioImpacto/AnuncioImpacto.jsx';
 import { CabeceraRevelacion } from '../CabeceraRevelacion/CabeceraRevelacion.jsx';
-import { FilaCartas } from '../FilaCartas/FilaCartas.jsx';
+import { MesaRevelacion } from '../MesaRevelacion/MesaRevelacion.jsx';
+import { PanelResponder } from '../PanelResponder/PanelResponder.jsx';
+import { ControlesRevelacion } from '../ControlesRevelacion/ControlesRevelacion.jsx';
 import { DueloCoincidencia } from '../DueloCoincidencia/DueloCoincidencia.jsx';
 import { EstadoJugadores } from '../EstadoJugadores/EstadoJugadores.jsx';
 import { usarSala } from '../../../contexto/ContextoSala.jsx';
 import { usarAccion } from '../../../ganchos/usarAccion.js';
-import { usarSeleccionLanzamiento } from '../../../ganchos/usarSeleccionLanzamiento.js';
 import * as juego from '../../../servicios/accionesJuego.js';
 import './PantallaRevelacion.css';
 
-const textoResultado = (resultado) => {
-  if (!resultado) return '';
-  if (resultado.estrella) return '¡ESTRELLA!';
-  return resultado.aceptado ? '¡COINCIDEN!' : '¡NOPE!';
+// Anuncio del último resultado (sigue aunque el anfitrión ya haya volteado otra carta).
+const anuncioResultado = ({ ultimoResultado: resultado }) => {
+  if (!resultado) return { clave: undefined, texto: '' };
+  if (resultado.estrella) return { clave: resultado.id, texto: '¡WOW! ¡ESTRELLA!', variante: 'estrella' };
+  return { clave: resultado.id, texto: resultado.aceptado ? '¡COINCIDEN!' : '¡NOPE!' };
 };
 
-const instruccion = (miCasilla, cantidadObjetivos) =>
-  miCasilla === null || cantidadObjetivos === 1 ? 'Tus respuestas: toca la que se parece' : 'Ahora toca con cuál coincide ☝';
-
-const Mesa = ({ revelacion, esMiTurno, seleccion }) => (
-  <div className="pantalla-revelacion__mesa">
-    <FilaCartas
-      titulo={esMiTurno ? 'Tus respuestas' : 'Sus respuestas'}
-      cartas={revelacion.cartasPresentador}
-      elegible={seleccion.miCasilla !== null}
-      alElegir={seleccion.elegirObjetivo}
-    />
-    {!esMiTurno && revelacion.misCartas.length > 0 && (
-      <FilaCartas
-        titulo={instruccion(seleccion.miCasilla, revelacion.cartasPresentador.length)}
-        cartas={revelacion.misCartas}
-        color="blanco"
-        elegible
-        casillaElegida={seleccion.miCasilla}
-        alElegir={seleccion.elegirMia}
-      />
-    )}
-  </div>
-);
+const estadoLateral = (revelacion) => {
+  if (revelacion.fase === 'respondiendo') return { titulo: 'Ya respondieron', terminados: revelacion.respondieron };
+  if (revelacion.fase === 'votando') return { titulo: 'Ya votaron', terminados: revelacion.lanzamiento?.votaron ?? [] };
+  return { titulo: 'Jugadores', terminados: [] };
+};
 
 export const PantallaRevelacion = () => {
   const { sala, jugadorId, esAnfitrion } = usarSala();
   const { partida } = sala;
   const { revelacion } = partida;
   const { ejecutar, error } = usarAccion();
-  const seleccion = usarSeleccionLanzamiento(revelacion, ejecutar);
-  const presentador = sala.jugadores.find((jugador) => jugador.id === revelacion.presentadorId);
-  const { lanzamiento, ultimoResultado } = revelacion;
+  const buscarJugador = (id) => sala.jugadores.find((jugador) => jugador.id === id);
+  const presentador = buscarJugador(revelacion.presentadorId);
+  const esMiTurno = revelacion.presentadorId === jugadorId;
+  const conectados = sala.jugadores.filter((jugador) => jugador.conectado).length;
+  const resultado = anuncioResultado(revelacion);
+  const lateral = estadoLateral(revelacion);
 
   const acciones = {
+    voltear: () => ejecutar(juego.voltearCarta),
+    responder: (casilla) => ejecutar(() => juego.responderCarta(casilla)),
+    cerrarRespuestas: () => ejecutar(juego.cerrarRespuestas),
+    siguienteJugador: () => ejecutar(juego.siguientePresentador),
     votar: (acepta) => ejecutar(() => juego.votarCoincidencia(acepta)),
     desempatar: (acepta) => ejecutar(() => juego.desempatar(acepta)),
-    cancelar: () => ejecutar(juego.cancelarLanzamiento),
     cerrarVotacion: () => ejecutar(juego.cerrarVotacion),
   };
 
   return (
     <>
-      {ultimoResultado ? (
-        <AnuncioImpacto texto={textoResultado(ultimoResultado)} clave={ultimoResultado.id} />
-      ) : (
-        <AnuncioImpacto texto="¡A REVELAR!" clave={`revelar-${partida.vuelta}`} />
+      <AnuncioImpacto
+        texto={revelacion.ronda === 1 ? '¡A REVELAR!' : `¡RONDA ${revelacion.ronda}!`}
+        clave={`revelar-${partida.vuelta}-${revelacion.ronda}`}
+      />
+      <AnuncioImpacto texto={resultado.texto} clave={resultado.clave} variante={resultado.variante} />
+      {revelacion.lanzamiento && (
+        <DueloCoincidencia
+          lanzamiento={revelacion.lanzamiento}
+          buscarJugador={buscarJugador}
+          jugadorId={jugadorId}
+          esAnfitrion={esAnfitrion}
+          acciones={acciones}
+          totalVotantes={conectados}
+        />
       )}
       <PlantillaJuego
-        cabecera={<CabeceraRevelacion partida={partida} presentador={presentador} esMiTurno={presentador?.id === jugadorId} />}
+        cabecera={<CabeceraRevelacion partida={partida} presentador={presentador} esMiTurno={esMiTurno} />}
         centro={
-          lanzamiento ? (
-            <DueloCoincidencia
-              lanzamiento={lanzamiento}
-              jugadores={sala.jugadores}
-              jugadorId={jugadorId}
-              esAnfitrion={esAnfitrion}
-              acciones={acciones}
-              totalVotantes={sala.jugadores.filter((jugador) => jugador.conectado).length}
+          <div className="pantalla-revelacion__centro">
+            <MesaRevelacion revelacion={revelacion} presentador={presentador} buscarJugador={buscarJugador} />
+            <PanelResponder
+              revelacion={revelacion}
+              esMiTurno={esMiTurno}
+              totalResponden={Math.max(conectados - 1, 0)}
+              alResponder={acciones.responder}
             />
-          ) : (
-            <Mesa revelacion={revelacion} esMiTurno={presentador?.id === jugadorId} seleccion={seleccion} />
-          )
+          </div>
         }
-        lateral={
-          <EstadoJugadores
-            titulo={lanzamiento ? 'Ya votaron' : 'Jugadores'}
-            jugadores={sala.jugadores}
-            terminados={lanzamiento?.votaron ?? []}
-          />
-        }
+        lateral={<EstadoJugadores titulo={lateral.titulo} jugadores={sala.jugadores} terminados={lateral.terminados} />}
         acciones={
           <>
             <MensajeError mensaje={error} />
-            {esAnfitrion && (
-              <Boton variante="fucsia" disabled={Boolean(lanzamiento)} onClick={() => ejecutar(juego.siguientePresentador)}>
-                Siguiente ▶
-              </Boton>
-            )}
+            <ControlesRevelacion revelacion={revelacion} esAnfitrion={esAnfitrion} acciones={acciones} />
           </>
         }
       />

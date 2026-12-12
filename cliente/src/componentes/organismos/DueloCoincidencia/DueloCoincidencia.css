@@ -1,4 +1,17 @@
+/* Ventana encima de la mesa, con el fondo oscurecido. */
+.duelo-coincidencia__fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: var(--espacio-3);
+  background: rgb(20 20 20 / 0.55);
+  overflow-y: auto;
+}
+
 .duelo-coincidencia {
+  max-width: 640px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -55,10 +68,6 @@
   border: 3px solid var(--color-tinta);
 }
 
-.duelo-coincidencia__control {
-  display: flex;
-  gap: var(--espacio-2);
-}
 
 .duelo-coincidencia__conteo {
   padding: 2px var(--espacio-2);

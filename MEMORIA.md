@@ -43,12 +43,14 @@
 - **Cantidad de vueltas.**
 - **Origen de consignas:** al azar del banco (por mazos elegidos), o cada jugador **escribe libremente** una consigna y se sortean.
 
-### Revelación y votación
-- Orden controlado por el anfitrión: ronda 1 → jugador A muestra sus 3 respuestas → otros lanzan palabras → votación → jugador B... → ronda 2 → ronda 3 → animación de 3 en raya y marcador.
-- Las palabras que ya coincidieron no se vuelven a mostrar.
-- Cualquier jugador puede lanzar su palabra sobre una respuesta.
-- Votan **todos**, incluidos los involucrados. Mayoría simple.
-- **Empate:** decide un jugador al azar entre los no involucrados.
+### Revelación y votación (rediseño 2026-12-12)
+- Ronda por ronda, jugador por jugador. Cartel grande "Turno de X" en el color del jugador.
+- Las respuestas del jugador en turno están **boca abajo**; el **anfitrión** las voltea una por una.
+- Al voltear una carta, cada uno de los demás **toca al tiro su carta** si coincide o aprieta **"No tengo"**. Cuando todos respondieron se resuelve (el anfitrión puede "No esperar más").
+- **Idéntica** (sin importar mayúsculas, tildes, signos; la ñ se respeta) → coincide automáticamente. **Parecida** → se vota, una por una, en una ventana encima de la mesa.
+- Votan **todos**, incluidos los involucrados. Mayoría simple. **Empate:** decide un jugador al azar entre los no involucrados.
+- Círculos y estrellas se ponen solos. Estrella (misma casilla) → anuncio **"¡WOW! ¡ESTRELLA!"** con estrellas que estallan.
+- Las palabras que ya coincidieron no se vuelven a mostrar; se salta al jugador sin respuestas pendientes.
 
 ### Puntaje (configurable desde admin)
 - ⭕ Círculo (coincide palabra) = 1
@@ -133,6 +135,11 @@
 
 - 2026-12-12: **Servidor + PostgreSQL juntos en Coolify** (decisión de la usuaria): `docker-compose.yml` en la raíz con servicios `servidor` (build `./servidor`, espera a la base sana) y `basedatos` (postgres:17-alpine, volumen `datos-postgres`, sin puertos públicos, healthcheck `pg_isready`). Variables en Coolify: `ORIGEN_CLIENTE`, `BD_CLAVE`, `ADMIN_USUARIO`, `ADMIN_CLAVE`, `SECRETO_TOKEN`. `DESPLIEGUE.md` reescrito para Build Pack "Docker Compose" + respaldos con Scheduled Task (`pg_dump`). Validada la estructura del YAML; **no probado con Docker** (no hay Docker en este equipo).
 
+- 2026-12-12: **Rediseño de la revelación** (pedido tras la prueba real con 2 navegadores + 1 celular). Servidor (`revelacion/`): `turnosRevelacion` (fases esperando/respondiendo/votando), `volteo`, `respuestas`, `comparacion` (normalizar texto), `resultados` (marca círculo/estrella), `votacion` (cola de parecidas), `avanceRevelacion`, `vistaRevelacion` (las cartas boca abajo no envían texto). Se borró `lanzamientos.js`. Eventos: `juego:voltearCarta`, `juego:responderCarta`, `juego:cerrarRespuestas`, `juego:votar`, `juego:desempatar`, `juego:cerrarVotacion`, `juego:siguientePresentador`. Cliente: `CartaVolteable` (giro 3D CSS), `CartelTurno`, `RespuestaJugador` (¡WOW! / ¡Igual! / ¡Vale! / No vale), `MesaRevelacion`, `PanelResponder`, `ControlesRevelacion`, `DueloCoincidencia` como ventana encima; `AnuncioImpacto` con variante "estrella" (`animarEstallidoEstrellas`) y que corta a otros anuncios (`ocultarOtrosAnuncios`). Se borró `usarSeleccionLanzamiento` (la selección en dos pasos era la causa de "solo podía seleccionar una").
+  - Probado por script (permisos, idéntica automática con estrella, respuesta doble, carta usada, cola de parecidas, empate y desempate, cerrar sin esperar, recorrido de las 3 rondas mostrando las palabras correctas de cada ronda) y en el navegador con bots (2 partidas: volteo, ¡WOW!, votación, panel de respuesta, "No tengo", resumen).
+  - "Solo se mostraban las palabras de la primera ronda": no se reprodujo (script y navegador muestran las palabras de cada ronda). Pendiente revisar con capturas de la usuaria.
+  - **No probado:** la revelación nueva en vista de celular.
+
 ### 🔧 Mejoras
 - Editar texto de mazos/tarjetas en línea (hoy solo crear, activar/desactivar y borrar).
 - Cambiar color/descripción de un mazo desde el panel.
@@ -149,8 +156,10 @@
 ### 📋 Pendientes
 - Cuando la usuaria esté en el equipo: comprobar PostgreSQL local, crear la base `palabrazo` y en `servidor/.env` poner `BD_DIALECTO=postgres` + sus credenciales.
 - `servidor/.env` actual es de prueba (SQLite, clave admin generada al azar: verla en el propio `.env`).
-- Despliegue real (la usuaria): subir el proyecto a GitHub, crear la app en Coolify con Docker Compose (servidor + PostgreSQL), el proyecto en Vercel, siguiendo `DESPLIEGUE.md`. Código en GitHub: https://github.com/MelodyLiss/palabrazo (rama main).
-- Sonidos de cómic: conversar después del despliegue.
+- Despliegue hecho y funcionando: servidor + PostgreSQL en Coolify, cliente en Vercel. Código en https://github.com/MelodyLiss/palabrazo (rama main).
+- Sonidos de cómic: postergados por la usuaria.
+- Nueva prueba real de la revelación (la usuaria mandará capturas) y revisar la vista de celular.
+- Subir el rediseño a GitHub y redesplegar (Coolify + Vercel).
 
 ### 🐞 Errores conocidos
 - PostgreSQL local no detectado (no hay servicio ni puerto 5432 escuchando). Se trabaja con SQLite mientras tanto.

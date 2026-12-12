@@ -4,7 +4,7 @@ import { cerrarRonda } from '../juego/tresEnMente/rondas.js';
 import { todosListos, marcaDeRonda } from '../juego/tresEnMente/escritura.js';
 import { todosPropusieron, cerrarPropuestas } from '../juego/tresEnMente/propuestas.js';
 import { idsEnJuego } from '../juego/tresEnMente/accionesPartida.js';
-import { todosVotaron, cerrarVotacion } from '../juego/tresEnMente/revelacion/votacion.js';
+import { avanzarRevelacion } from '../juego/tresEnMente/revelacion/avanceRevelacion.js';
 import { difundirSala } from './difundirSala.js';
 
 export const cerrarRondaYAvisar = (io, sala) => {
@@ -29,7 +29,7 @@ export const avanzarSiCorresponde = async (io, sala) => {
   const { partida } = sala;
   const enJuego = idsEnJuego(sala);
   if (partida?.etapa === ETAPAS.escribiendo && todosListos(partida, enJuego)) return cerrarRondaYAvisar(io, sala);
-  if (partida?.etapa === ETAPAS.revelacion && todosVotaron(partida, enJuego)) cerrarVotacion(partida, enJuego);
+  if (partida?.etapa === ETAPAS.revelacion) avanzarRevelacion(partida, enJuego);
   if (partida?.etapa === ETAPAS.proponiendo && enJuego.length && todosPropusieron(partida, enJuego)) {
     await cerrarPropuestas(partida, sala.configuracion);
     programarTemporizador(io, sala);

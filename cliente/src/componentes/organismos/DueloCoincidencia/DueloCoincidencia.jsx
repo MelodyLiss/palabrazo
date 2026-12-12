@@ -1,4 +1,5 @@
-// Organismo: "duelo" entre dos respuestas. Todos votan; en empate decide un jugador al azar.
+// Organismo: votación de una respuesta parecida (no idéntica). Se abre encima de la mesa.
+// Votan todos; en empate decide un jugador al azar entre los no involucrados.
 import { useRef } from 'react';
 import { useGSAP } from '@gsap/react';
 import { Titulo } from '../../atomos/Titulo/Titulo.jsx';
@@ -28,33 +29,29 @@ const ZonaVoto = ({ lanzamiento, jugadorId, nombreDesempate, alVotar, alDesempat
   return <Titulo nivel={3} color="fucsia">¡Empate! Decide {nombreDesempate}…</Titulo>;
 };
 
-export const DueloCoincidencia = ({ lanzamiento, jugadores, jugadorId, esAnfitrion, acciones, totalVotantes }) => {
+export const DueloCoincidencia = ({ lanzamiento, buscarJugador, jugadorId, esAnfitrion, acciones, totalVotantes }) => {
   const escenario = useRef(null);
-  const buscar = (id) => jugadores.find((jugador) => jugador.id === id);
-  const puedeCancelar = esAnfitrion || lanzamiento.lanzadorId === jugadorId;
-
   useGSAP(() => animarChoque(escenario.current), { dependencies: [lanzamiento.id], scope: escenario });
 
   return (
-    <div ref={escenario} className="duelo-coincidencia">
-      <div className="duelo-coincidencia__escenario">
-        <Lado jugador={buscar(lanzamiento.presentadorId)} carta={lanzamiento.cartaPresentador} />
-        <span className="duelo-coincidencia__vs">VS</span>
-        <Lado jugador={buscar(lanzamiento.lanzadorId)} carta={lanzamiento.cartaLanzador} />
-      </div>
-      <Titulo nivel={3}>¿Valen como la misma respuesta?</Titulo>
-      <ZonaVoto
-        lanzamiento={lanzamiento}
-        jugadorId={jugadorId}
-        nombreDesempate={buscar(lanzamiento.desempateId)?.apodo}
-        alVotar={acciones.votar}
-        alDesempatar={acciones.desempatar}
-      />
-      {!lanzamiento.desempateId && (
-        <span className="duelo-coincidencia__conteo">{lanzamiento.votaron.length}/{totalVotantes} votaron</span>
-      )}
-      <div className="duelo-coincidencia__control">
-        {puedeCancelar && <Boton variante="blanco" tamano="chico" onClick={acciones.cancelar}>Cancelar</Boton>}
+    <div className="duelo-coincidencia__fondo" role="dialog" aria-label="Votación">
+      <div ref={escenario} className="duelo-coincidencia">
+        <div className="duelo-coincidencia__escenario">
+          <Lado jugador={buscarJugador(lanzamiento.presentadorId)} carta={lanzamiento.cartaPresentador} />
+          <span className="duelo-coincidencia__vs">VS</span>
+          <Lado jugador={buscarJugador(lanzamiento.jugadorId)} carta={lanzamiento.cartaJugador} />
+        </div>
+        <Titulo nivel={3}>No son iguales… ¿valen como la misma respuesta?</Titulo>
+        <ZonaVoto
+          lanzamiento={lanzamiento}
+          jugadorId={jugadorId}
+          nombreDesempate={buscarJugador(lanzamiento.desempateId)?.apodo}
+          alVotar={acciones.votar}
+          alDesempatar={acciones.desempatar}
+        />
+        {!lanzamiento.desempateId && (
+          <span className="duelo-coincidencia__conteo">{lanzamiento.votaron.length}/{totalVotantes} votaron</span>
+        )}
         {esAnfitrion && !lanzamiento.desempateId && (
           <Boton variante="naranja" tamano="chico" onClick={acciones.cerrarVotacion}>Cerrar votación</Boton>
         )}

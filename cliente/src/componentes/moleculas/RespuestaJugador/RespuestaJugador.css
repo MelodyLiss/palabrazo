@@ -1,0 +1,52 @@
+.respuesta-jugador {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 130px;
+  min-height: 96px;
+  padding: 22px var(--espacio-2) var(--espacio-3);
+  border: var(--borde);
+  border-radius: var(--radio);
+  background: var(--color-blanco);
+  box-shadow: var(--sombra-chica);
+}
+
+.respuesta-jugador--rechazada {
+  opacity: 0.6;
+  transform: rotate(2deg);
+}
+
+.respuesta-jugador--estrella {
+  box-shadow: 6px 6px 0 var(--color-fucsia);
+}
+
+.respuesta-jugador__nombre {
+  position: absolute;
+  top: -12px;
+  left: 8px;
+  padding: 0 var(--espacio-2);
+  border: 3px solid var(--color-tinta);
+  border-radius: 6px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.95rem;
+}
+
+.respuesta-jugador__texto {
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--color-azul);
+  text-align: center;
+  word-break: break-word;
+}
+
+.respuesta-jugador__estado {
+  position: absolute;
+  bottom: -12px;
+  right: 8px;
+  padding: 0 var(--espacio-2);
+  border: 3px solid var(--color-tinta);
+  border-radius: 6px;
+  font-family: var(--fuente-titulo);
+  font-size: 0.95rem;
+  transform: rotate(-4deg);
+}

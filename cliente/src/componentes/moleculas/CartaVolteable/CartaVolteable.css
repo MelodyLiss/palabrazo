@@ -1,0 +1,73 @@
+.carta-volteable {
+  width: 150px;
+  height: 120px;
+  perspective: 800px;
+  transition: transform 0.3s;
+}
+
+.carta-volteable--actual {
+  transform: translateY(-10px) scale(1.08);
+}
+
+.carta-volteable__interior {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  /* rebote de cómic al girar */
+  transition: transform 0.7s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.carta-volteable--volteada .carta-volteable__interior {
+  transform: rotateY(180deg);
+}
+
+.carta-volteable__dorso,
+.carta-volteable__frente {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--espacio-2);
+  border: var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.carta-volteable__dorso {
+  font-family: var(--fuente-titulo);
+  font-size: 3.5rem;
+  color: var(--color-blanco);
+  -webkit-text-stroke: 2px var(--color-tinta);
+  background-image: repeating-linear-gradient(45deg, rgb(0 0 0 / 0.12) 0 6px, transparent 6px 14px);
+}
+
+.carta-volteable__frente {
+  background: var(--color-blanco);
+  transform: rotateY(180deg);
+}
+
+.carta-volteable--actual .carta-volteable__frente {
+  box-shadow: 10px 10px 0 var(--color-fucsia);
+}
+
+.carta-volteable__texto {
+  font-weight: 900;
+  font-size: clamp(1.05rem, 3vw, 1.5rem);
+  color: var(--color-azul);
+  text-align: center;
+  word-break: break-word;
+}
+
+@media (max-width: 520px) {
+  .carta-volteable {
+    width: 100px;
+    height: 90px;
+  }
+
+  .carta-volteable__texto {
+    font-size: 0.95rem;
+  }
+}
