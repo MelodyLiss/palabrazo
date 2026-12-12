@@ -1,0 +1,45 @@
+# Palabrazo en Coolify (Build Pack: Docker Compose): servidor + PostgreSQL juntos.
+# El cliente va aparte en Vercel. Las variables ${...} se completan en Coolify
+# (pestaña "Environment Variables"); las marcadas con :? son obligatorias.
+
+services:
+  servidor:
+    build: ./servidor
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PUERTO: 3001
+      ORIGEN_CLIENTE: ${ORIGEN_CLIENTE:?Falta el dominio de Vercel}
+      BD_DIALECTO: postgres
+      BD_HOST: basedatos
+      BD_PUERTO: 5432
+      BD_NOMBRE: palabrazo
+      BD_USUARIO: palabrazo
+      BD_CLAVE: ${BD_CLAVE:?Falta la clave de la base de datos}
+      ADMIN_USUARIO: ${ADMIN_USUARIO:-admin}
+      ADMIN_CLAVE: ${ADMIN_CLAVE:?Falta la clave del panel admin}
+      SECRETO_TOKEN: ${SECRETO_TOKEN:?Falta el secreto de 32+ caracteres}
+    expose:
+      - "3001"
+    depends_on:
+      basedatos:
+        condition: service_healthy
+
+  basedatos:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: palabrazo
+      POSTGRES_USER: palabrazo
+      POSTGRES_PASSWORD: ${BD_CLAVE:?Falta la clave de la base de datos}
+    # Sin "ports": la base solo es visible para el servidor, no desde internet.
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U palabrazo -d palabrazo"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  datos-postgres:

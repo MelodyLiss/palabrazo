@@ -70,7 +70,7 @@
 | 5 | Revelación ✅ | Tarjetas de respuestas, lanzar palabra, votación, desempate |
 | 6 | Puntaje ✅ | Círculos, estrellas, 3 en raya, marcador, vueltas acumuladas |
 | 7 | Pulido visual ✅ | Animaciones GSAP tipo cómic, sonidos (opcional), responsive |
-| 8 | Despliegue ✅ (preparado) | Cliente en Vercel; servidor (Dockerfile) + PostgreSQL en Coolify |
+| 8 | Despliegue ✅ (preparado) | Cliente en Vercel; servidor + PostgreSQL juntos en Coolify (docker-compose.yml) |
 
 ## Estado
 ### ✅ Hecho
@@ -131,6 +131,8 @@
   - Servidor: `ORIGEN_CLIENTE` acepta varios dominios separados por coma y comodín (`https://palabrazo-*.vercel.app`) vía `origenPermitido.js` (Express y Socket.IO). `BD_URL` (URL completa de Coolify) opcional. `verificarEntorno.js`: en producción no arranca si `SECRETO_TOKEN` < 32 caracteres, falta `ADMIN_CLAVE` o se usa sqlite (en desarrollo solo avisa). Sin base de datos en producción → sale con error para que Coolify reinicie. Cierre ordenado con SIGTERM. `Dockerfile` (node:24-alpine, solo dependencias de producción, usuario node, HEALTHCHECK a `/api/salud`) + `.dockerignore`.
   - Probado: comodines de origen; arranque en producción rechazado con configuración insegura; servidor en 3002 que solo acepta `localhost:4173` + cliente compilado con `VITE_URL_SERVIDOR` servido en 4173 (API, socket, recarga en `/sala/CODIGO` con reconexión, CORS rechaza otro dominio); instalación `npm ci --omit=dev` arranca sin sqlite3 y usa `BD_URL`. **No probado:** construir la imagen Docker (no hay Docker en este equipo) ni el despliegue real.
 
+- 2026-12-12: **Servidor + PostgreSQL juntos en Coolify** (decisión de la usuaria): `docker-compose.yml` en la raíz con servicios `servidor` (build `./servidor`, espera a la base sana) y `basedatos` (postgres:17-alpine, volumen `datos-postgres`, sin puertos públicos, healthcheck `pg_isready`). Variables en Coolify: `ORIGEN_CLIENTE`, `BD_CLAVE`, `ADMIN_USUARIO`, `ADMIN_CLAVE`, `SECRETO_TOKEN`. `DESPLIEGUE.md` reescrito para Build Pack "Docker Compose" + respaldos con Scheduled Task (`pg_dump`). Validada la estructura del YAML; **no probado con Docker** (no hay Docker en este equipo).
+
 ### 🔧 Mejoras
 - Editar texto de mazos/tarjetas en línea (hoy solo crear, activar/desactivar y borrar).
 - Cambiar color/descripción de un mazo desde el panel.
@@ -147,7 +149,7 @@
 ### 📋 Pendientes
 - Cuando la usuaria esté en el equipo: comprobar PostgreSQL local, crear la base `palabrazo` y en `servidor/.env` poner `BD_DIALECTO=postgres` + sus credenciales.
 - `servidor/.env` actual es de prueba (SQLite, clave admin generada al azar: verla en el propio `.env`).
-- Despliegue real (la usuaria): subir el proyecto a GitHub, crear PostgreSQL y la app en Coolify, el proyecto en Vercel, siguiendo `DESPLIEGUE.md`. El proyecto aún no es un repositorio Git.
+- Despliegue real (la usuaria): subir el proyecto a GitHub, crear la app en Coolify con Docker Compose (servidor + PostgreSQL), el proyecto en Vercel, siguiendo `DESPLIEGUE.md`. Código en GitHub: https://github.com/MelodyLiss/palabrazo (rama main).
 - Sonidos de cómic: conversar después del despliegue.
 
 ### 🐞 Errores conocidos
