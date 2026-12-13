@@ -1,6 +1,7 @@
 // Átomo: cuenta regresiva en un globo de cómic; late cuando quedan 10 s o menos.
 import { useEffect, useRef } from 'react';
 import { animarLatido } from '../../../animaciones/animarLatido.js';
+import { reproducirSonido } from '../../../sonidos/reproducirSonido.js';
 import { FormaExplosion } from '../FormaExplosion/FormaExplosion.jsx';
 import './Temporizador.css';
 
@@ -11,7 +12,9 @@ export const Temporizador = ({ segundos }) => {
   const urgente = segundos !== null && segundos <= URGENTE;
 
   useEffect(() => {
-    if (urgente) animarLatido(globo.current);
+    if (!urgente) return;
+    animarLatido(globo.current);
+    if (segundos > 0) reproducirSonido('tic');
   }, [segundos, urgente]);
 
   if (segundos === null) return null;

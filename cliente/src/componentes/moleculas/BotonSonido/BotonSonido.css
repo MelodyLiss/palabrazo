@@ -1,0 +1,30 @@
+.boton-sonido {
+  position: fixed;
+  left: var(--espacio-3);
+  bottom: var(--espacio-3);
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: var(--borde);
+  border-radius: 50%;
+  background: var(--color-amarillo);
+  box-shadow: var(--sombra-chica);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.boton-sonido:hover {
+  transform: scale(1.1) rotate(-8deg);
+}
+
+.boton-sonido:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.boton-sonido--silenciado {
+  background: var(--color-blanco);
+}

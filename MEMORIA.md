@@ -150,6 +150,10 @@
 
 - 2026-12-12: La usuaria subió 10 avatares (`1.webp` … `10.webp`); el catálogo ordena con orden numérico natural. **Avatares más grandes** (base 64 px, grande 96 px, fichas de ronda 48 px, marcador 44 px). En la revelación, el panel de jugadores pone **primero y en grande** (en su color, "Muestra sus cartas 🃏") a quien muestra las cartas y **chicos** a los demás (`EstadoJugadores` con `destacadoId`, `FichaJugadorRonda` variantes destacado/chico); en celular el destacado es una fila compacta porque el cartel de turno ya lo muestra en grande. El cartel de turno lleva el avatar arriba.
 
+- 2026-12-13: **Categoría de la consigna** (decisión de la usuaria: etiqueta en la tarjeta; las escritas por jugadores dicen "De los jugadores"). Servidor: cada consigna es `{ texto, categoria }` (`categoria = { nombre, color }` del mazo, o `null`); `sortearConsignas` trae nombre y color del mazo; las vistas mandan `consigna` (texto) + `categoria`. Cliente: `TarjetaConsigna` con prop `categoria` → etiqueta "📚 Mazo" en el color del mazo (en blanco si coincide con el color de la tarjeta), al escribir y al revelar.
+- 2026-12-13: **Sonidos** (decisiones de la usuaria: archivos en una carpeta, con efectos generados mientras falten; en revelación, rondas, sala/final y botones). Carpeta **`cliente/src/recursos/sonidos/`** con `LEEME.md` (12 nombres fijos: click, jugador-entra, comienza, ronda, listo, tic, voltear, coincide, nope, estrella, votacion, ganador). Código en `src/sonidos/`: `sintesis.js` (tono, ruido, melodía con Web Audio), `efectosSintetizados.js`, `contextoAudio.js`, `preferenciaSonido.js` (silencio en localStorage `palabrazo-silencio`), `reproducirSonido.js` (archivo si existe, si no el sintetizado), `momentosSala.js` (compara estado anterior/nuevo → qué sonidos). `ganchos/usarSonidosSala.js` en `PaginaSala`; `click` en el átomo `Boton`; `tic` en `Temporizador`; botón flotante 🔊/🔇 `BotonSonido` en toda la app. No suena nada al reconectar.
+  - Probado: lógica de momentos con 12 casos; en el navegador con bots se registraron click, jugador-entra, comienza, ronda, listo, 10 tic, voltear, coincide, estrella, votacion y ganador; silencio corta todo. **No se puede escuchar desde aquí**: falta que la usuaria oiga los efectos generados.
+
 ### 🔧 Mejoras
 - Editar texto de mazos/tarjetas en línea (hoy solo crear, activar/desactivar y borrar).
 - Cambiar color/descripción de un mazo desde el panel.
@@ -167,7 +171,7 @@
 - Cuando la usuaria esté en el equipo: comprobar PostgreSQL local, crear la base `palabrazo` y en `servidor/.env` poner `BD_DIALECTO=postgres` + sus credenciales.
 - `servidor/.env` actual es de prueba (SQLite, clave admin generada al azar: verla en el propio `.env`).
 - Despliegue hecho y funcionando: servidor + PostgreSQL en Coolify, cliente en Vercel. Código en https://github.com/MelodyLiss/palabrazo (rama main).
-- Sonidos de cómic: postergados por la usuaria.
+- Sonidos: la usuaria puede dejar archivos en `cliente/src/recursos/sonidos/` para reemplazar los generados.
 - Nueva prueba real de la revelación (la usuaria mandará capturas) y revisar la vista de celular.
 - Subir a GitHub y redesplegar (Coolify + Vercel): tutorial, arreglo de bordes y avatares.
 - La usuaria subirá las imágenes de avatares a `cliente/src/recursos/avatares/` (ideal 10 o más, cuadradas 256 px).

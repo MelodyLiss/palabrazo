@@ -27,7 +27,7 @@ export const sortearConsignas = async (mazoIds, cantidad) => {
   const filtroMazo = mazoIds?.length ? { mazoId: { [Op.in]: mazoIds } } : {};
   const tarjetas = await Tarjeta.findAll({
     where: { ...filtroMazo, tipo: 'consigna', activa: true },
-    include: [{ model: Mazo, as: 'mazo', where: { activo: true }, attributes: [] }],
+    include: [{ model: Mazo, as: 'mazo', where: { activo: true }, attributes: ['nombre', 'color'] }],
   });
   return mezclar(tarjetas).slice(0, cantidad);
 };

@@ -28,3 +28,21 @@
   font-weight: 900;
   font-size: 1.4rem;
 }
+
+/* Categoría (mazo) de la consigna: etiqueta en la esquina derecha, en el color del mazo. */
+.tarjeta-consigna__categoria {
+  position: absolute;
+  top: -20px;
+  right: var(--espacio-3);
+  max-width: 60%;
+  padding: 2px var(--espacio-3);
+  border: 3px solid var(--color-tinta);
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 var(--color-tinta);
+  font-family: var(--fuente-titulo);
+  font-size: 1.35rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: rotate(3deg);
+}

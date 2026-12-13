@@ -9,7 +9,7 @@ export const crearPartida = (totalVueltas, valoresPuntaje) => ({
   ronda: 0,
   etapa: null,
   colaConsignas: [], // modo banco: todas las consignas de la partida
-  consignasVuelta: [], // las 3 consignas de la vuelta actual
+  consignasVuelta: [], // las 3 consignas de la vuelta actual: { texto, categoria }
   consignaActual: null,
   tableros: {}, // jugadorId -> [9] de { texto, ronda } | null (bloqueadas)
   borradores: {}, // jugadorId -> { casilla: texto } de la ronda en curso

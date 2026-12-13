@@ -49,7 +49,8 @@ export const vistaRevelacion = (partida, jugadorId) => {
   const presentadorId = presentadorActual(partida);
   return {
     ronda: revelacion.ronda,
-    consigna: partida.consignasVuelta[revelacion.ronda - 1],
+    consigna: partida.consignasVuelta[revelacion.ronda - 1]?.texto ?? null,
+    categoria: partida.consignasVuelta[revelacion.ronda - 1]?.categoria ?? null,
     presentadorId,
     fase: revelacion.fase,
     cartas: cartasPresentador(partida, presentadorId),

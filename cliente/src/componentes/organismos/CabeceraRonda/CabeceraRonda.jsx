@@ -12,6 +12,6 @@ export const CabeceraRonda = ({ partida, segundos }) => (
       <IndicadorRonda vuelta={partida.vuelta} totalVueltas={partida.totalVueltas} ronda={partida.ronda} />
       <Temporizador segundos={segundos} />
     </div>
-    <TarjetaConsigna ronda={partida.ronda} texto={partida.consigna} color={COLOR_RONDA[partida.ronda]} />
+    <TarjetaConsigna ronda={partida.ronda} texto={partida.consigna} categoria={partida.categoria} color={COLOR_RONDA[partida.ronda]} />
   </div>
 );
