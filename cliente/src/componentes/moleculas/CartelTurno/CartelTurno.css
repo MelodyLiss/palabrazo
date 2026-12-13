@@ -7,7 +7,8 @@
   border: 5px solid var(--color-tinta);
   box-shadow: var(--sombra-grande);
   transform: rotate(-2deg);
-  clip-path: polygon(0% 6%, 100% 0%, 97% 100%, 3% 94%);
+  /* esquinas desparejas de cómic sin recortar el borde ni la sombra */
+  border-radius: 4px 18px 6px 14px / 14px 4px 18px 6px;
 }
 
 .cartel-turno__etiqueta {
@@ -25,4 +26,15 @@
   -webkit-text-stroke: 3px var(--color-tinta);
   paint-order: stroke fill;
   text-shadow: 4px 4px 0 var(--color-tinta);
+}
+
+.cartel-turno > .avatar {
+  margin-top: -52px;
+  margin-bottom: var(--espacio-1);
+  transform: rotate(4deg);
+}
+
+/* Deja espacio arriba para el avatar que sobresale del cartel. */
+.cartel-turno:has(> .avatar) {
+  margin-top: 44px;
 }

@@ -79,7 +79,15 @@ export const PantallaRevelacion = () => {
             />
           </div>
         }
-        lateral={<EstadoJugadores titulo={lateral.titulo} jugadores={sala.jugadores} terminados={lateral.terminados} />}
+        lateral={
+          <EstadoJugadores
+            titulo={lateral.titulo}
+            jugadores={sala.jugadores}
+            terminados={lateral.terminados}
+            destacadoId={revelacion.presentadorId}
+            avisoDestacado="Muestra sus cartas 🃏"
+          />
+        }
         acciones={
           <>
             <MensajeError mensaje={error} />

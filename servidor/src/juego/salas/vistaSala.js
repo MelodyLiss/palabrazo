@@ -1,7 +1,7 @@
 // Arma la versión de la sala que ve un jugador (sin tokens, sockets ni tableros ajenos).
 import { vistaPartida } from '../tresEnMente/vistaPartida.js';
 
-const vistaJugador = ({ id, apodo, color, conectado }) => ({ id, apodo, color, conectado });
+const vistaJugador = ({ id, apodo, color, avatar, conectado }) => ({ id, apodo, color, avatar, conectado });
 
 export const vistaSala = (sala, jugadorId) => ({
   codigo: sala.codigo,

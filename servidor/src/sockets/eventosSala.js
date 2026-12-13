@@ -1,8 +1,9 @@
-// Eventos de sala: crear, unirse, reconectar, configurar, iniciar, salir y desconexión.
+// Eventos de sala: crear, unirse, reconectar, configurar, elegir avatar, iniciar, salir y desconexión.
 import { borrarSala } from '../juego/salas/almacenSalas.js';
 import { vistaSala } from '../juego/salas/vistaSala.js';
 import { MINUTOS_LIMPIEZA_SALA_VACIA, SEGUNDOS_GRACIA_DESCONEXION } from '../juego/salas/constantesSala.js';
 import * as acciones from '../juego/salas/accionesSala.js';
+import { elegirAvatar } from '../juego/salas/avatares.js';
 import { manejarEvento } from './manejarEvento.js';
 import { difundirSala } from './difundirSala.js';
 import { vincularSocket, desvincularSocket, buscarContexto, exigirContexto } from './contextoSocket.js';
@@ -30,6 +31,12 @@ export const registrarEventosSala = (io, socket) => {
   socket.on('sala:configurar', manejarEvento(({ cambios }) => {
     const { sala, jugador } = exigirContexto(socket);
     acciones.configurarPartida(sala, jugador, cambios);
+    difundirSala(io, sala);
+  }));
+
+  socket.on('sala:elegirAvatar', manejarEvento(({ avatar }) => {
+    const { sala, jugador } = exigirContexto(socket);
+    elegirAvatar(sala, jugador, avatar);
     difundirSala(io, sala);
   }));
 

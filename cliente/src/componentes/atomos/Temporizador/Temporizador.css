@@ -3,17 +3,12 @@
   place-items: center;
   width: 84px;
   height: 84px;
-  border: var(--borde);
-  background: var(--color-amarillo);
-  box-shadow: var(--sombra-chica);
+  position: relative;
+  isolation: isolate;
   font-family: var(--fuente-titulo);
   font-size: 2.6rem;
-  /* forma de explosión de cómic */
-  clip-path: polygon(50% 0%, 61% 18%, 82% 10%, 78% 32%, 100% 40%, 82% 55%, 95% 78%, 70% 75%, 62% 100%, 48% 82%, 30% 98%, 27% 75%, 3% 78%, 16% 56%, 0% 38%, 21% 30%, 16% 8%, 38% 17%);
-  filter: drop-shadow(3px 3px 0 var(--color-tinta));
 }
 
 .temporizador--urgente {
-  background: var(--color-rojo);
   color: var(--color-blanco);
 }

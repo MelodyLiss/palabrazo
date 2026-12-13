@@ -1,0 +1,30 @@
+.selector-avatar__fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--espacio-3);
+  background: rgb(20 20 20 / 0.6);
+  overflow-y: auto;
+}
+
+.selector-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-4);
+  width: min(560px, 100%);
+  padding: var(--espacio-4);
+  border: 5px solid var(--color-tinta);
+  border-radius: var(--radio);
+  background: var(--color-crema);
+  box-shadow: var(--sombra-grande);
+}
+
+.selector-avatar__grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: var(--espacio-3);
+  width: 100%;
+}

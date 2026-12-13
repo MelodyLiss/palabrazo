@@ -7,7 +7,7 @@ import './TableroResultado.css';
 export const TableroResultado = ({ jugador, tablero, detalle, valores, esMio }) => (
   <article className={`tablero-resultado ${esMio ? 'tablero-resultado--mio' : ''}`}>
     <header className="tablero-resultado__jugador">
-      <Avatar apodo={jugador.apodo} color={jugador.color} />
+      <Avatar apodo={jugador.apodo} color={jugador.color} avatar={jugador.avatar} />
       <span>{esMio ? `${jugador.apodo} (tú)` : jugador.apodo}</span>
     </header>
     <TableroTresEnMente tablero={tablero} bloqueado chico ronda={4} enRaya={detalle.lineas.flat()} />

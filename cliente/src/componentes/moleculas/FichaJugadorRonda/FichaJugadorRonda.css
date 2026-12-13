@@ -11,9 +11,62 @@
 }
 
 .ficha-jugador-ronda .avatar {
-  width: 36px;
-  height: 36px;
-  font-size: 1.3rem;
+  width: 48px;
+  height: 48px;
+  font-size: 1.6rem;
+}
+
+/* Quien muestra sus cartas: grande, en su color y con sombra dura. */
+.ficha-jugador-ronda--destacado {
+  flex-direction: column;
+  gap: var(--espacio-1);
+  padding: var(--espacio-3) var(--espacio-2) var(--espacio-2);
+  border-width: 4px;
+  box-shadow: var(--sombra-chica);
+  text-align: center;
+  transform: rotate(-2deg);
+}
+
+.ficha-jugador-ronda--destacado .avatar {
+  width: 96px;
+  height: 96px;
+  font-size: 3rem;
+}
+
+.ficha-jugador-ronda--destacado .ficha-jugador-ronda__apodo {
+  font-family: var(--fuente-titulo);
+  font-weight: 400;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--color-blanco);
+  -webkit-text-stroke: 2px var(--color-tinta);
+  paint-order: stroke fill;
+}
+
+.ficha-jugador-ronda__aviso {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--fuente-texto);
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: var(--color-tinta);
+  -webkit-text-stroke: 0;
+  text-transform: uppercase;
+}
+
+/* El resto: compactos. */
+.ficha-jugador-ronda--chico {
+  padding: 2px var(--espacio-2);
+  border-width: 2px;
+  font-size: 0.9rem;
+}
+
+.ficha-jugador-ronda--chico .avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 1.1rem;
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--color-tinta);
 }
 
 .ficha-jugador-ronda--terminado {
@@ -50,4 +103,20 @@
 .ficha-jugador-ronda__marca {
   font-size: 1.3rem;
   font-weight: 900;
+}
+
+/* En celular el cartel de turno ya lo muestra en grande: aquí basta una fila destacada. */
+@media (max-width: 760px) {
+  .ficha-jugador-ronda--destacado {
+    flex-direction: row;
+    padding: var(--espacio-2);
+    text-align: left;
+    transform: rotate(-1deg);
+  }
+
+  .ficha-jugador-ronda--destacado .avatar {
+    width: 56px;
+    height: 56px;
+    font-size: 1.8rem;
+  }
 }

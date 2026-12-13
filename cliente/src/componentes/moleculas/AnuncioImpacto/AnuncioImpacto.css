@@ -18,7 +18,7 @@
   -webkit-text-stroke: 3px var(--color-tinta);
   paint-order: stroke fill;
   text-shadow: 6px 6px 0 var(--color-tinta);
-  clip-path: polygon(3% 8%, 97% 0%, 100% 88%, 6% 100%);
+  border-radius: 6px 22px 8px 18px / 18px 6px 22px 8px;
 }
 
 .anuncio-impacto__texto {

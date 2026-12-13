@@ -1,0 +1,81 @@
+.tutorial-tres-en-mente__fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: var(--espacio-3);
+  background: rgb(20 20 20 / 0.6);
+  overflow-y: auto;
+}
+
+.tutorial-tres-en-mente {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-3);
+  width: min(600px, 100%);
+}
+
+.tutorial-tres-en-mente__cerrar {
+  position: absolute;
+  top: -14px;
+  right: -10px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: var(--borde);
+  border-radius: 50%;
+  background: var(--color-rojo);
+  box-shadow: var(--sombra-chica);
+  color: var(--color-blanco);
+  font-size: 1.3rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.tutorial-tres-en-mente__puntos {
+  display: flex;
+  gap: var(--espacio-2);
+}
+
+.tutorial-tres-en-mente__punto {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 3px solid var(--color-tinta);
+  border-radius: 50%;
+  background: var(--color-blanco);
+  cursor: pointer;
+}
+
+.tutorial-tres-en-mente__punto--actual {
+  background: var(--color-fucsia);
+  transform: scale(1.3);
+}
+
+.tutorial-tres-en-mente__navegacion {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  width: 100%;
+}
+
+@media (max-width: 520px) {
+  .tutorial-tres-en-mente__fondo {
+    place-items: start center;
+  }
+
+  .tutorial-tres-en-mente__navegacion .boton {
+    flex: 1;
+    padding: var(--espacio-2) var(--espacio-3);
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+
+  .tutorial-tres-en-mente__cerrar {
+    top: -8px;
+    right: -4px;
+  }
+}

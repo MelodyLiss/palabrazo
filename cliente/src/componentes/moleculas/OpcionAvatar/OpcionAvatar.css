@@ -1,0 +1,54 @@
+.opcion-avatar {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 4px;
+  border: var(--borde);
+  border-radius: 50%;
+  background: var(--color-blanco);
+  box-shadow: var(--sombra-chica);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.opcion-avatar:not(:disabled):hover {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.opcion-avatar__imagen {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.opcion-avatar--elegido {
+  background: var(--color-fucsia);
+  box-shadow: 0 0 0 4px var(--color-amarillo), var(--sombra-chica);
+  cursor: default;
+}
+
+.opcion-avatar--ocupado {
+  cursor: not-allowed;
+}
+
+.opcion-avatar--ocupado .opcion-avatar__imagen {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.opcion-avatar__dueno {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  max-width: 110%;
+  padding: 0 6px;
+  border: 2px solid var(--color-tinta);
+  border-radius: 6px;
+  background: var(--color-blanco);
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: translateX(-50%) rotate(-3deg);
+}

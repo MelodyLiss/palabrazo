@@ -5,7 +5,7 @@ import './FilaMarcador.css';
 export const FilaMarcador = ({ posicion, jugador, total, ganado, detalleVueltas }) => (
   <li className={`fila-marcador ${posicion === 1 ? 'fila-marcador--primero' : ''}`}>
     <span className="fila-marcador__posicion">{posicion === 1 ? '👑' : `#${posicion}`}</span>
-    <Avatar apodo={jugador.apodo} color={jugador.color} />
+    <Avatar apodo={jugador.apodo} color={jugador.color} avatar={jugador.avatar} />
     <span className="fila-marcador__apodo">
       {jugador.apodo}
       {detalleVueltas && <small>{detalleVueltas}</small>}

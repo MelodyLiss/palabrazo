@@ -140,6 +140,16 @@
   - "Solo se mostraban las palabras de la primera ronda": no se reprodujo (script y navegador muestran las palabras de cada ronda). Pendiente revisar con capturas de la usuaria.
   - **No probado:** la revelación nueva en vista de celular.
 
+- 2026-12-12: **Tutorial "¿Cómo se juega?"** en la sala de espera (decisión de la usuaria: viñetas tipo cómic, solo desde la sala de espera). Ventana encima con 8 viñetas (Anterior/Siguiente, puntos, flechas del teclado, Escape y ✕ para cerrar; el último botón dice "¡A jugar!"). Archivos: `datos/pasosTutorial.js` (textos), `ganchos/usarPasos.js`, `ganchos/usarAlternar.js`, `moleculas/VinetaTutorial`, `moleculas/IlustracionTutorial` (dibujos con piezas reales del juego: tablero chico, cartas volteables que giran solas, respuestas ¡Igual!/¿Vale?) + `tablerosEjemplo.js`, `organismos/TutorialTresEnMente`. Revisado en escritorio y celular (375 px, sin scroll horizontal).
+  - Los puntos que explica (círculo 1, estrella 3, 3 en raya +3) son los valores por defecto: si se cambian en el admin, el tutorial no se entera.
+
+- 2026-12-12: **Bordes cortados en carteles inclinados** (captura de la usuaria): `clip-path` recortaba el borde y la sombra. Cartel de turno y anuncios ahora usan `border-radius` disparejo; las explosiones ("VS" del duelo y temporizador) usan el nuevo átomo `FormaExplosion` (SVG con borde y sombra). Regla: **no usar `clip-path` en elementos con borde o sombra**.
+
+- 2026-12-12: **Avatares con imagen** (decisiones de la usuaria: se eligen en la sala de espera; no se repiten en la sala). Las imágenes van en **`cliente/src/recursos/avatares/`** (ver `LEEME.md` ahí): `datos/catalogoAvatares.js` las toma solas con `import.meta.glob`; el id es el nombre del archivo normalizado (`utilidades/idDeArchivo.js`). Al entrar a la sala se asigna uno libre al azar (`ganchos/usarAvatarInicial.js`); se cambia tocando el propio avatar (✏️) → `SelectorAvatar` + `OpcionAvatar` (ocupados en gris con el apodo del dueño). Servidor: `jugador.avatar` (id o null), `salas/avatares.js` (solo en la sala de espera, formato `[a-z0-9_-]`, único en la sala), evento `sala:elegirAvatar`, va en `vistaSala`. El átomo `Avatar` muestra la imagen o, si no hay, la inicial de color; también sale en el cartel de turno de la revelación.
+  - Probado con 12 imágenes de prueba (borradas después): asignación al azar, selector, ocupados, rechazo de repetidos y de ids inválidos, cartel con imagen y con inicial. Con la carpeta vacía la app funciona igual que antes (no aparece el ✏️).
+
+- 2026-12-12: La usuaria subió 10 avatares (`1.webp` … `10.webp`); el catálogo ordena con orden numérico natural. **Avatares más grandes** (base 64 px, grande 96 px, fichas de ronda 48 px, marcador 44 px). En la revelación, el panel de jugadores pone **primero y en grande** (en su color, "Muestra sus cartas 🃏") a quien muestra las cartas y **chicos** a los demás (`EstadoJugadores` con `destacadoId`, `FichaJugadorRonda` variantes destacado/chico); en celular el destacado es una fila compacta porque el cartel de turno ya lo muestra en grande. El cartel de turno lleva el avatar arriba.
+
 ### 🔧 Mejoras
 - Editar texto de mazos/tarjetas en línea (hoy solo crear, activar/desactivar y borrar).
 - Cambiar color/descripción de un mazo desde el panel.
@@ -159,7 +169,8 @@
 - Despliegue hecho y funcionando: servidor + PostgreSQL en Coolify, cliente en Vercel. Código en https://github.com/MelodyLiss/palabrazo (rama main).
 - Sonidos de cómic: postergados por la usuaria.
 - Nueva prueba real de la revelación (la usuaria mandará capturas) y revisar la vista de celular.
-- Subir el rediseño a GitHub y redesplegar (Coolify + Vercel).
+- Subir a GitHub y redesplegar (Coolify + Vercel): tutorial, arreglo de bordes y avatares.
+- La usuaria subirá las imágenes de avatares a `cliente/src/recursos/avatares/` (ideal 10 o más, cuadradas 256 px).
 
 ### 🐞 Errores conocidos
 - PostgreSQL local no detectado (no hay servicio ni puerto 5432 escuchando). Se trabaja con SQLite mientras tanto.

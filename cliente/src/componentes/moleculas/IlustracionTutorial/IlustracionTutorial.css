@@ -1,0 +1,43 @@
+.ilustracion-tutorial {
+  display: grid;
+  place-items: center;
+  min-height: 200px;
+  width: 100%;
+  padding: var(--espacio-3);
+}
+
+.ilustracion-tutorial__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-3);
+}
+
+.ilustracion-tutorial__respuestas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-4) var(--espacio-3);
+  padding-top: var(--espacio-2);
+}
+
+.ilustracion-tutorial__globo {
+  padding: var(--espacio-1) var(--espacio-3);
+  border: var(--borde);
+  border-radius: 999px;
+  background: var(--color-blanco);
+  box-shadow: var(--sombra-chica);
+  font-family: var(--fuente-titulo);
+  font-size: 1.6rem;
+}
+
+.ilustracion-tutorial__trofeo {
+  font-size: 4rem;
+}
+
+/* Las cartas del tutorial no se levantan tanto: hay poco espacio. */
+.ilustracion-tutorial .carta-volteable {
+  width: 110px;
+  height: 90px;
+}

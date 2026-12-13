@@ -5,6 +5,7 @@ import { useGSAP } from '@gsap/react';
 import { Titulo } from '../../atomos/Titulo/Titulo.jsx';
 import { Boton } from '../../atomos/Boton/Boton.jsx';
 import { CartaRespuesta } from '../../moleculas/CartaRespuesta/CartaRespuesta.jsx';
+import { FormaExplosion } from '../../atomos/FormaExplosion/FormaExplosion.jsx';
 import { BotonesVoto } from '../../moleculas/BotonesVoto/BotonesVoto.jsx';
 import { animarChoque } from '../../../animaciones/animarChoque.js';
 import './DueloCoincidencia.css';
@@ -38,7 +39,7 @@ export const DueloCoincidencia = ({ lanzamiento, buscarJugador, jugadorId, esAnf
       <div ref={escenario} className="duelo-coincidencia">
         <div className="duelo-coincidencia__escenario">
           <Lado jugador={buscarJugador(lanzamiento.presentadorId)} carta={lanzamiento.cartaPresentador} />
-          <span className="duelo-coincidencia__vs">VS</span>
+          <span className="duelo-coincidencia__vs"><FormaExplosion color="fucsia" />VS</span>
           <Lado jugador={buscarJugador(lanzamiento.jugadorId)} carta={lanzamiento.cartaJugador} />
         </div>
         <Titulo nivel={3}>No son iguales… ¿valen como la misma respuesta?</Titulo>

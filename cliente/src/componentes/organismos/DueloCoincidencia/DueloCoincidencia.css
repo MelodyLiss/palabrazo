@@ -52,14 +52,13 @@
   place-items: center;
   width: 80px;
   height: 80px;
-  border: var(--borde);
-  background: var(--color-fucsia);
+  position: relative;
+  isolation: isolate;
   color: var(--color-amarillo);
   font-family: var(--fuente-titulo);
   font-size: 2.4rem;
   -webkit-text-stroke: 2px var(--color-tinta);
   paint-order: stroke fill;
-  clip-path: polygon(50% 0%, 61% 18%, 82% 10%, 78% 32%, 100% 40%, 82% 55%, 95% 78%, 70% 75%, 62% 100%, 48% 82%, 30% 98%, 27% 75%, 3% 78%, 16% 56%, 0% 38%, 21% 30%, 16% 8%, 38% 17%);
 }
 
 .duelo-coincidencia > .titulo--3 {

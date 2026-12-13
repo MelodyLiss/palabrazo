@@ -23,6 +23,7 @@ export const crearJugador = (sala, apodo, socketId) => ({
   token: randomUUID(), // secreto para reconectar; nunca se envía a otros jugadores
   apodo,
   color: colorLibre(sala),
+  avatar: null, // se elige en la sala de espera (ver avatares.js)
   socketId,
   conectado: true,
 });

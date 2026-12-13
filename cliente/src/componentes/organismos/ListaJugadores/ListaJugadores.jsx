@@ -8,7 +8,7 @@ import './ListaJugadores.css';
 const MINIMO = 3;
 const MAXIMO = 10;
 
-export const ListaJugadores = ({ jugadores, anfitrionId, jugadorId }) => (
+export const ListaJugadores = ({ jugadores, anfitrionId, jugadorId, alCambiarAvatar }) => (
   <Caja className="lista-jugadores">
     <div className="lista-jugadores__cabecera">
       <Titulo nivel={3}>Jugadores</Titulo>
@@ -23,6 +23,7 @@ export const ListaJugadores = ({ jugadores, anfitrionId, jugadorId }) => (
           jugador={jugador}
           esAnfitrion={jugador.id === anfitrionId}
           esYo={jugador.id === jugadorId}
+          alTocarAvatar={jugador.id === jugadorId ? alCambiarAvatar : undefined}
         />
       ))}
     </ul>
